@@ -1,0 +1,28 @@
+[project]
+name = "rag-langchain"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "gokulravikumar1998", email = "gokulit1620@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "black>=26.10.1",
+    "dotenv>=0.9.9",
+    "isort>=9.0.2",
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-openai>=1.8.5",
+    "langchain-pinecone>=0.2.13",
+    "langchain-text-splitters>=1.2.0",
+    "langchain-unstructured>=1.0.1",
+    "unstructured>=0.27.38",
+]
+
+[project.scripts]
+rag-langchain = "rag_langchain:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
