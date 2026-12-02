@@ -17,17 +17,17 @@ if __name__ == '__main__':
         chunking_strategy="basic",
         max_characters=1000000,
     )
-    docs = loader.load()
+    docs = loader.load() # Load Documents from the file
     print("splitting...")
     text_splitter = CharacterTextSplitter(
         chunk_size=1000,
         chunk_overlap=0,
-    )
-    chunks = text_splitter.split_documents(docs)
+    ) # Split the documents into chunks
+    chunks = text_splitter.split_documents(docs) # Split the documents into chunks
     print("length of chunks: ", len(chunks))
-    embeddings = OpenAIEmbeddings(openai_api_key=os.getenv("OPENAI_API_KEY"))
+    embeddings = OpenAIEmbeddings(openai_api_key=os.getenv("OPENAI_API_KEY")) # Embed the chunks
     print("embedding...")
-    PineconeVectorStore.from_documents(chunks,embeddings,index_name=os.getenv("INDEX_NAME"))
+    PineconeVectorStore.from_documents(chunks,embeddings,index_name=os.getenv("INDEX_NAME")) # Store the chunks in the Pinecone index
     print("Injested successfully")
     # print("Creating index...")
     # pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
